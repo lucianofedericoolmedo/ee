@@ -24,7 +24,7 @@ class BaseItemTask(Task):
             result = retval
 
         item = Item.objects.get(id=args[0])
-        item.result = result
+        item.ai_description = result
         item.celery_task_uuid = task_id
         item.save()
 

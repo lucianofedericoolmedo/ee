@@ -17,7 +17,7 @@ def get_image_description(instance_id):
     image_validations(item.image)
 
     ollama_vision = OllamaApi(model=settings.MODEL_NAME)
-    prompt = "Please give me a detail description of the item in this image"
+    prompt = f"Please give me a detail description of the item in this image. Here's additional information: {item.user_help_input}"
     response = ollama_vision.generate(prompt, image=item.image.read())
 
     logging.info(f"Successfully processed image for item {instance_id}")

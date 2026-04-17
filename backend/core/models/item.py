@@ -26,17 +26,9 @@ def validate_image(image):
 
 class Item(TimeStampedModel):
     image = models.ImageField(upload_to="images/", validators=[validate_image])
-    description = models.TextField()
+    user_help_input = models.TextField()
     user = models.ForeignKey(User, on_delete=models.CASCADE, blank=False, null=False)
-    result = models.JSONField(
-        null=True,
-        verbose_name=("Result Data"),
-        help_text=(
-            "The data returned by the task.  "
-            "Use content_encoding and content_type fields to read."
-        ),
-        editable=False,
-    )
+    ai_description = models.TextField()
     celery_task_uuid = models.UUIDField(null=True, editable=False)
 
 
